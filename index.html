@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimMaster • Access Portal</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Inter',sans-serif;
+    }
+
+    html{
+      height:100%;
+      overflow-x:hidden;
+      overflow-y:auto;
+      background:
+        radial-gradient(circle at top left,#2563eb33,transparent 35%),
+        radial-gradient(circle at bottom right,#06b6d433,transparent 35%),
+        linear-gradient(135deg,#08111f,#0f172a 45%,#111827);
+    }
+
+    body{
+      min-height:100%;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      color:#fff;
+      position:relative;
+      overflow:hidden;
+      padding:20px 20px 0;
+    }
+
+    body::before,
+    body::after{
+      content:"";
+      position:fixed;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      filter:blur(80px);
+      z-index:0;
+      pointer-events:none;
+    }
+
+    body::before{
+      background:#2563eb55;
+      top:-80px;
+      left:-100px;
+    }
+
+    body::after{
+      background:#06b6d455;
+      bottom:-100px;
+      right:-80px;
+    }
+
+    .container{
+      position:relative;
+      z-index:2;
+      width:950px;
+      max-width:100%;
+      min-height:620px;
+      display:flex;
+      border-radius:32px;
+      overflow:hidden;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(24px);
+      box-shadow:
+        0 25px 60px rgba(0,0,0,0.45),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .left-panel{
+      flex:1;
+      padding:60px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      background:
+        linear-gradient(180deg,rgba(37,99,235,0.22),rgba(6,182,212,0.08));
+      border-right:1px solid rgba(255,255,255,0.06);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .brand-logo{
+      width:52px;
+      height:52px;
+      border-radius:16px;
+      background:linear-gradient(135deg,#3b82f6,#06b6d4);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+      font-weight:700;
+      box-shadow:0 12px 30px rgba(37,99,235,0.35);
+      flex-shrink:0;
+    }
+
+    .brand h1{
+      font-size:30px;
+      font-weight:700;
+      letter-spacing:0.5px;
+    }
+
+    .brand p{
+      color:#cbd5e1;
+      font-size:14px;
+      margin-top:4px;
+    }
+
+    .hero{
+      margin-top:40px;
+    }
+
+    .hero h2{
+      font-size:44px;
+      line-height:1.1;
+      margin-bottom:18px;
+      max-width:420px;
+    }
+
+    .hero h2 span{
+      background:linear-gradient(90deg,#60a5fa,#22d3ee);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      color:#cbd5e1;
+      font-size:15px;
+      line-height:1.8;
+      max-width:420px;
+    }
+
+    .features{
+      display:grid;
+      gap:14px;
+      margin-top:28px;
+    }
+
+    .feature{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:14px 16px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:16px;
+    }
+
+    .feature-icon{
+      width:38px;
+      height:38px;
+      border-radius:12px;
+      background:rgba(96,165,250,0.15);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:18px;
+      flex-shrink:0;
+    }
+
+    .feature span{
+      color:#dbeafe;
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .right-panel{
+      width:420px;
+      padding:48px 42px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .tabs{
+      display:flex;
+      background:rgba(255,255,255,0.05);
+      padding:6px;
+      border-radius:16px;
+      margin-bottom:32px;
+    }
+
+    .tab{
+      flex:1;
+      border:none;
+      background:transparent;
+      color:#94a3b8;
+      padding:14px;
+      border-radius:12px;
+      font-size:14px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s ease;
+    }
+
+    .tab.active{
+      background:linear-gradient(135deg,#2563eb,#0ea5e9);
+      color:#fff;
+      box-shadow:0 10px 24px rgba(37,99,235,0.3);
+    }
+
+    .form-section{
+      display:none;
+      animation:fade 0.35s ease;
+    }
+
+    .form-section.active{
+      display:block;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(12px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .form-title{
+      font-size:28px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .form-subtitle{
+      color:#94a3b8;
+      font-size:14px;
+      margin-bottom:28px;
+      line-height:1.6;
+    }
+
+    .input-group{
+      margin-bottom:18px;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:10px;
+      color:#dbeafe;
+      font-size:13px;
+      font-weight:500;
+    }
+
+    .input-wrap input{
+      width:100%;
+      padding:16px 18px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,0.08);
+      background:rgba(255,255,255,0.05);
+      color:#fff;
+      font-size:14px;
+      outline:none;
+      transition:0.25s ease;
+    }
+
+    .input-wrap input::placeholder{
+      color:#64748b;
+    }
+
+    .input-wrap input:focus{
+      border-color:#3b82f6;
+      background:rgba(255,255,255,0.08);
+      box-shadow:0 0 0 4px rgba(59,130,246,0.15);
+    }
+
+    .submit-btn{
+      width:100%;
+      margin-top:10px;
+      padding:16px;
+      border:none;
+      border-radius:16px;
+      background:linear-gradient(135deg,#2563eb,#06b6d4);
+      color:#fff;
+      font-size:15px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s ease;
+      box-shadow:0 18px 35px rgba(37,99,235,0.35);
+    }
+
+    .submit-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 24px 40px rgba(37,99,235,0.45);
+    }
+
+    .approval-box{
+      margin-top:26px;
+      padding:24px 20px;
+      border-radius:22px;
+      background:rgba(15,23,42,0.82);
+      border:1px solid rgba(96,165,250,0.18);
+      text-align:center;
+      display:none;
+      animation:fade 0.35s ease;
+    }
+
+    .approval-box.show{
+      display:block;
+    }
+
+    .loader{
+      width:68px;
+      height:68px;
+      margin:0 auto 18px;
+      position:relative;
+    }
+
+    .loader::before,
+    .loader::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:50%;
+      border:4px solid transparent;
+    }
+
+    .loader::before{
+      border-top-color:#3b82f6;
+      border-right-color:#3b82f6;
+      animation:spin 1s linear infinite;
+    }
+
+    .loader::after{
+      inset:10px;
+      border-bottom-color:#22d3ee;
+      border-left-color:#22d3ee;
+      animation:spinReverse 0.8s linear infinite;
+    }
+
+    @keyframes spin{
+      to{ transform:rotate(360deg); }
+    }
+
+    @keyframes spinReverse{
+      to{ transform:rotate(-360deg); }
+    }
+
+    .approval-box h3{
+      font-size:22px;
+      margin-bottom:10px;
+    }
+
+    .approval-box p{
+      color:#94a3b8;
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    .status-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:14px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(59,130,246,0.12);
+      color:#93c5fd;
+      font-size:13px;
+      border:1px solid rgba(59,130,246,0.2);
+    }
+
+    .dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#60a5fa;
+      animation:pulse 1s infinite;
+    }
+
+    @keyframes pulse{
+      0%,100%{ opacity:0.4; }
+      50%{ opacity:1; }
+    }
+
+    @media (max-width:900px){
+      body{
+        padding:16px 16px 0;
+      }
+
+      .container{
+        flex-direction:column;
+        width:100%;
+        min-height:auto;
+        border-radius:24px;
+      }
+
+      .left-panel{
+        padding:32px 24px;
+      }
+
+      .hero h2{
+        font-size:32px;
+        max-width:100%;
+      }
+
+      .hero p{
+        max-width:100%;
+      }
+
+      .right-panel{
+        width:100%;
+        padding:30px 24px 36px;
+      }
+    }
+
+    @media (max-width:520px){
+      body{
+        padding:12px 12px 0;
+      }
+
+      .container{
+        border-radius:20px;
+      }
+
+      .left-panel{
+        display:none;
+      }
+
+      .right-panel{
+        width:100%;
+        padding:24px 18px 30px;
+      }
+
+      .tabs{
+        margin-bottom:24px;
+      }
+
+      .tab{
+        padding:12px 8px;
+        font-size:13px;
+      }
+
+      .form-title{
+        font-size:22px;
+      }
+
+      .form-subtitle{
+        font-size:13px;
+      }
+
+      .input-wrap input,
+      .submit-btn{
+        padding:14px;
+        font-size:14px;
+      }
+
+      .approval-box{
+        padding:20px 16px;
+      }
+
+      .approval-box h3{
+        font-size:20px;
+      }
+
+      .status-pill{
+        font-size:12px;
+        padding:8px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="left-panel">
+      <div>
+        <div class="brand">
+          <div class="brand-logo">S</div>
+          <div>
+            <h1>SimMaster</h1>
+            <p>Temporary international numbers platform</p>
+          </div>
+        </div>
+
+        <div class="hero">
+          <h2>
+            Buy verified temporary numbers for
+            <span>WhatsApp, Telegram, Discord</span>
+            and more.
+          </h2>
+
+          <p>
+            Access international temporary numbers instantly for individual services,
+            private registrations and verification purposes.
+          </p>
+
+          <div class="features">
+            <div class="feature">
+              <div class="feature-icon">🌍</div>
+              <span>Numbers from 50+ countries</span>
+            </div>
+
+            <div class="feature">
+              <div class="feature-icon">⚡</div>
+              <span>Instant SMS delivery and activation</span>
+            </div>
+
+            <div class="feature">
+              <div class="feature-icon">🔒</div>
+              <span>Secure, private and developer-approved access</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('login', this)">Login</button>
+        <button class="tab" onclick="switchTab('signup', this)">Sign Up</button>
+      </div>
+
+      <div class="form-section active" id="login">
+        <div class="form-title">Welcome back</div>
+        <div class="form-subtitle">Sign in to your SimMaster account.</div>
+
+        <div class="input-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <input type="email" placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <input type="password" placeholder="Enter your password">
+          </div>
+        </div>
+
+        <button class="submit-btn">Log In</button>
+      </div>
+
+      <div class="form-section" id="signup">
+        <div class="form-title">Request Access</div>
+        <div class="form-subtitle">
+          Create your account request. Every signup requires manual approval from the developer.
+        </div>
+
+        <div class="input-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <input id="signup-email" type="email" placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <input id="signup-password" type="password" placeholder="Create a password">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <input id="confirm-password" type="password" placeholder="Re-enter your password">
+          </div>
+        </div>
+
+        <button class="submit-btn" onclick="showApproval()">Submit Request</button>
+
+        <div class="approval-box" id="approvalBox">
+          <div class="loader"></div>
+
+          <h3>Authorization Pending</h3>
+
+          <p>
+            Your registration request has been submitted successfully.<br>
+            Please wait for the developer's approval before accessing SimMaster.
+          </p>
+
+          <div class="status-pill">
+            <div class="dot"></div>
+            Waiting for developer review...
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function switchTab(id, btn){
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+
+      btn.classList.add('active');
+
+      document.querySelectorAll('.form-section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      document.getElementById(id).classList.add('active');
+      document.getElementById('approvalBox').classList.remove('show');
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    function showApproval(){
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const confirm = document.getElementById('confirm-password').value;
+
+      if(email === ""){
+        alert("Please enter your email address.");
+        return;
+      }
+
+      if(password.trim() === ""){
+        alert("Please create a password.");
+        return;
+      }
+
+      if(password !== confirm){
+        alert("Passwords do not match.");
+        return;
+      }
+
+      const approvalBox = document.getElementById('approvalBox');
+      approvalBox.classList.add('show');
+
+      setTimeout(() => {
+        approvalBox.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest'
+        });
+      }, 150);
+    }
+  </script>
+
+</body>
+</html>
